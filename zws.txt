@@ -1,0 +1,36 @@
+a:=ma(c,X*4),coloryellow;
+
+A:=CLOSE;
+B:=REF(CLOSE,X);
+Cc:=REF(CLOSE,X*2);
+
+MAXAB:=MAX(A,B);
+MAXBC:=MAX(B,Cc);
+MINMAX:=MIN(MAXAB,MAXBC);
+
+MINAB:=MIN(A,B);
+MINBC:=MIN(B,Cc);
+MAXMIN:=MAX(MINAB,MINBC);
+
+b:=MAX(MINMAX,MAXMIN),colorwhite; 
+bb:=ma(b,2),colorwhite;
+
+maab:ma(b,X*10),colorliblue;
+maabUP:=if(maab<b,maab,null),colorlired;
+
+S0:=if(a<=b and a>=maab, maab*0.98, null),colorlired,linethick5;
+S1:=drawicon(a>maab and maab>b, maab*0.9, 1),colorligreen,linethick2;
+
+body:=(c-o)/o;
+lc:=llv(ref(c,1),3);
+S2:=drawicon(body>0.02 and lc<=b and c>b and ref(b,1)<ref(maab,1),lc,1); 
+
+S3:if(c<maab and b<maab,maab*0.98,null),coloryellow,linethick5;
+S4:if(l<maab and b>maab,maab*0.98,null),coloryellow,linethick2;
+
+年线:=ma(c,255),colorred,linethick1;
+ma25:ma(c,25),colorwhite,linethick1;
+
+
+
+X=20
